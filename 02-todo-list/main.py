@@ -1,5 +1,23 @@
+import json
+from pathlib import Path
+
+TASKS_FILE = Path(__file__).parent / "tasks.json"
+
+def save_tasks(tasks):
+    with open(TASKS_FILE, "w") as file:
+        json.dump(tasks, file)
+
+def load_tasks():
+    try:
+        with open(TASKS_FILE, "r") as file:
+            return json.load(file)
+
+    except FileNotFoundError:
+        return []
+
+
 def main():
-    tasks = []
+    tasks = load_tasks()
 
     while True:
         print("\n1. List tasks")
@@ -20,6 +38,7 @@ def main():
         elif choice == "2":
             task = input("Enter your task: ")
             tasks.append(task)
+            save_tasks(tasks)
             print("Task added!")
         
         elif choice == "3":
@@ -39,6 +58,7 @@ def main():
                     continue
                     
                 removed = tasks.pop(number - 1)
+                save_tasks(tasks)
                 print(f"Deleted: {removed}")
         
         elif choice == "4":
